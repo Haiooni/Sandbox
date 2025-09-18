@@ -1,0 +1,23 @@
+{
+  "name": "pcpartpicker",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Monorepo for PCPartPicker clone (web + api)",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run -w @pcpp/api dev\" \"npm run -w @pcpp/web dev\"",
+    "build": "npm run -ws build",
+    "start": "npm run -w @pcpp/api start",
+    "lint": "echo \"No linting configured yet\"",
+    "format": "echo \"No formatting configured yet\"",
+    "typecheck": "echo \"Run type checking per workspace with: npm run -w @pcpp/api typecheck && npm run -w @pcpp/web typecheck\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
